@@ -27,5 +27,3 @@ lambda.invoke(params, function(error, data) {
     }
 });
 ```
-
-## Call ChessVision from python
