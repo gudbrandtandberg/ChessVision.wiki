@@ -22,7 +22,7 @@ result = { "statusCode": <number>, "body": <application/json encoded result> }
 // Initialize the Amazon Cognito credentials provider
 AWS.config.region = 'eu-central-1'; // Region
 AWS.config.credentials = new AWS.CognitoIdentityCredentials({
-    IdentityPoolId: 'eu-central-1:d06d1df9-443e-49e3-84e8-d90aacb9b333',
+    IdentityPoolId: '**********',
 });
     
 var lambda = new AWS.Lambda({region: "eu-central-1"});
@@ -38,7 +38,7 @@ var payload = JSON.stringify({image: b64image, flip: "false"});
 
 var params = {
     Payload: payload,
-    FunctionName : "arn:aws:lambda:eu-central-1:580857158266:function:chessvisionClient",
+    FunctionName : "********",
     InvocationType : "RequestResponse"
     };
     
