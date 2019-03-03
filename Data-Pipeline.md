@@ -1,4 +1,4 @@
-# Data Processing Pipeline
+## Pull new data and train models
 
 ### 1) Copy all new uploads from s3 to data/new_raw and flush bucket
 
