@@ -30,7 +30,7 @@ quilt build gudbrandtandberg/chessboard_segmentation .
 quilt push gudbrandtandberg/chessboard_segmentation
 ```
 
-### 3) Make and upload squares
+### 3) Generate and push squares
 
 + Use local ChessVision server to generate squares in computeroot/squares
 
@@ -48,3 +48,22 @@ quilt login
 quilt build gudbrandtandberg/chesspieces .
 quilt push gudbrandtandberg/chesspieces
 ```
+
+### 4) Next, train new models
+
+- Train new models
+
+```
+python chessvision/training/train_square_classifier.py
+python chessvision/training/train_board_extractor.py
+```
+
+- Generate raport:
+
+```
+python generate_report.py \
+--extractor_weights=/Users/gudbrand/Programming/Chess/ChessVision/weights/new_extractor.hdf5 \
+--classifier_weights=/Users/gudbrand/Programming/Chess/ChessVision/weights/new_classifier.hdf5 \
+--report_name=new_extractor_report
+
+If the results are better than the last best report, follow the steps in the __ChessVision Deployment Notenbook__.
