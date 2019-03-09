@@ -12,6 +12,9 @@ aws s3 sync bucket s3://chessvision-bucket/raw-uploads --delete --exclude .DS_St
 
 # Then move the new uploads into processed-uploads on S3
 aws s3 mv s3://chessvision-bucket/raw-uploads s3://chessvision-bucket/processed-uploads --recursive
+
+# Then move new raw uploads to raw
+mv bucket/* $CVROOT/data/new_raw/
 ```
 
 ### 2) Label and push new segmentation images
