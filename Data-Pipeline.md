@@ -3,8 +3,14 @@
 ### 1) Copy all new uploads from s3 to data/new_raw and flush bucket
 
 ```
-cv
-aws s3 sync s3://chessvision-bucket/raw-uploads data/new_raw
+cd
+# Make sure ~/bucket is empty
+aws s3 sync s3://chessvision-bucket/raw-uploads bucket
+
+# Go into bucket and remove trash, then sync to S3
+aws s3 sync bucket s3://chessvision-bucket/raw-uploads --delete --exclude .DS_Store
+
+# Then move the new uploads into processed-uploads on S3
 aws s3 mv s3://chessvision-bucket/raw-uploads s3://chessvision-bucket/processed-uploads --recursive
 ```
 
