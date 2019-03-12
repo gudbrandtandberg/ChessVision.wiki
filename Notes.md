@@ -1,0 +1,1 @@
+tensorflow==1.4.1 and keras==2.0.8 works for both cpu and gpu.
